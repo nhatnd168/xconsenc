@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XCONS ENC - Kiến Tạo Không Gian Hoàn Mỹ</title>
+    <meta name="description" content="XCONS ENC - Đơn vị hàng đầu về thiết kế kiến trúc, nội thất và thi công xây dựng trọn gói.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1F3C28', // Dark Green
+                        secondary: '#D4AF37', // Gold
+                        accent: '#B8923A', // Darker gold
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom Styles for extra polish */
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+        .project-card img {
+            transition: transform 0.5s ease;
+        }
+        .project-card:hover img {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-gray-50 flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <header class="w-full z-50 bg-white shadow-sm fixed top-0 left-0 right-0">
+        <!-- Top Nav -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex flex-col justify-center cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="flex items-center gap-2">
+                        <span class="text-3xl font-bold tracking-tighter text-accent flex items-center">
+                            <i class="fas fa-hourglass-start mr-2"></i> XCONS E&C
+                        </span>
+                    </div>
+                    <span class="text-[10px] text-accent uppercase tracking-widest font-bold">We build your dream</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center uppercase font-bold text-sm text-gray-800">
+                    <a href="#" class="hover:text-accent transition-colors">Trang chủ</a>
+                    <a href="#about" class="hover:text-accent transition-colors">Thiết kế</a>
+                    <a href="#services" class="hover:text-accent transition-colors">Thi công</a>
+                    <a href="#" class="hover:text-accent transition-colors">Cẩm nang</a>
+                    <a href="#" class="hover:text-accent transition-colors">Bảng giá</a>
+                    <a href="#" class="hover:text-accent transition-colors">Khái toán</a>
+                    <a href="#" class="text-gray-800 hover:text-accent"><i class="fas fa-shopping-cart"></i></a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-800 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Secondary Nav (Dark Green) -->
+        <div class="bg-primary text-white hidden md:block">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-center space-x-10 items-center h-12 text-xs font-medium uppercase tracking-wider">
+                    <a href="#" class="hover:text-secondary transition-colors">Biệt thự tân cổ điển</a>
+                    <a href="#" class="hover:text-secondary transition-colors">Biệt thự hiện đại</a>
+                    <a href="#" class="hover:text-secondary transition-colors">Nhà phố</a>
+                    <a href="#" class="hover:text-secondary transition-colors">Thiết kế nội thất</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white w-full absolute top-full left-0 border-t border-gray-100 shadow-xl">
+            <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col text-gray-800 uppercase font-bold text-sm">
+                <a href="#" class="block px-3 py-3 hover:bg-gray-50 rounded-md">Trang chủ</a>
+                <a href="#about" class="block px-3 py-3 hover:bg-gray-50 rounded-md">Thiết kế</a>
+                <a href="#services" class="block px-3 py-3 hover:bg-gray-50 rounded-md">Thi công</a>
+                <a href="#" class="block px-3 py-3 hover:bg-gray-50 rounded-md">Cẩm nang</a>
+                <a href="#" class="block px-3 py-3 hover:bg-gray-50 rounded-md">Bảng giá</a>
+                <a href="#contact" class="block px-3 py-3 text-accent">Liên Hệ</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-bg relative flex items-center min-h-[100vh] mt-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full pt-20">
+            <div class="max-w-3xl">
+                <span class="inline-block py-1 px-3 rounded-full bg-accent/20 text-accent font-semibold text-sm mb-4 border border-accent/30">
+                    Công ty Cổ phần Kiến trúc & Xây dựng XCONS
+                </span>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+                    Kiến Tạo Không Gian <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent to-yellow-200">Đẳng Cấp & Khác Biệt</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl leading-relaxed">
+                    XCONS ENC tự hào là đơn vị tổng thầu Thiết kế và Thi công trọn gói uy tín hàng đầu. Chúng tôi mang đến giải pháp tối ưu cho từng công trình, từ ý tưởng đến hiện thực.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#projects" class="bg-accent hover:bg-secondary text-white text-center px-8 py-4 rounded-full font-semibold text-lg transition-all shadow-lg shadow-accent/30 flex items-center justify-center gap-2">
+                        Xem Dự Án Tiêu Biểu <i class="fas fa-arrow-right text-sm"></i>
+                    </a>
+                    <a href="#contact" class="bg-transparent hover:bg-white/10 border-2 border-white/50 text-white text-center px-8 py-4 rounded-full font-semibold text-lg transition-all flex items-center justify-center">
+                        Tư Vấn Miễn Phí
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#stats" class="text-white/50 hover:text-white transition-colors">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="stats" class="py-12 bg-white relative -mt-10 mx-4 sm:mx-8 lg:mx-auto max-w-6xl rounded-2xl shadow-xl z-20">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 px-6">
+            <div class="text-center">
+                <div class="text-4xl font-bold text-primary mb-2">10+</div>
+                <div class="text-sm text-gray-500 font-medium uppercase tracking-wider">Năm Kinh Nghiệm</div>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl font-bold text-primary mb-2">500+</div>
+                <div class="text-sm text-gray-500 font-medium uppercase tracking-wider">Dự Án Hoàn Thành</div>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl font-bold text-primary mb-2">100%</div>
+                <div class="text-sm text-gray-500 font-medium uppercase tracking-wider">Đúng Tiến Độ</div>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl font-bold text-primary mb-2">24/7</div>
+                <div class="text-sm text-gray-500 font-medium uppercase tracking-wider">Hỗ Trợ Khách Hàng</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-12">
+                <!-- Main Content (Left) -->
+                <div class="w-full lg:w-[65%]">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-6 uppercase border-b-2 border-gray-100 pb-4">
+                        Giới Thiệu Tổng Quan
+                    </h2>
+                    
+                    <div class="prose max-w-none text-gray-700 space-y-4 mb-8 text-justify leading-relaxed">
+                        <p class="italic">
+                            XCONS E&C trực thuộc CÔNG TY TNHH XCONS E&C với lĩnh vực kinh doanh chính là xây dựng và thiết kế kiến trúc, nội thất các công trình Biệt thự, nhà phố, chung cư, khách sạn, các trung tâm thương mại... XCONS E&C sở hữu đội ngũ nhân sự chất lượng cao gồm hàng trăm kiến trúc sư, kỹ sư, cử nhân cùng nhà máy sản xuất trực thuộc và hàng chục cơ sở liên kết tạo việc làm cho hàng nghìn lao động.
+                        </p>
+                        <p class="italic">
+                            Với sứ mệnh <strong>"Kiến tạo không gian sống mang lại giá trị hạnh phúc cho quý khách hàng"</strong> XCONS E&C sẽ thay khách hàng đảm nhận công việc trong tất cả các công đoạn từ thiết kế nhanh chóng tới ưu hồ sơ và chi phí cho khách hàng đến thi công chất lượng bảo đảm tiến độ, giám sát 24/7, bàn giao chìa khóa trao tay cho khách hàng.
+                        </p>
+                    </div>
+
+                    <div class="rounded-lg overflow-hidden mt-6 relative">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80" alt="Đội ngũ XCONS E&C" class="w-full h-auto object-cover opacity-90 grayscale-[20%]">
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                            <span class="text-5xl md:text-8xl font-bold text-black/10 tracking-widest uppercase">Innovation</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sidebar (Right) -->
+                <div class="w-full lg:w-[35%] lg:pl-8 lg:border-l border-gray-100">
+                    <h3 class="text-base font-bold text-gray-900 mb-6 uppercase flex items-center gap-2">
+                        <span class="text-gray-400 font-normal">[</span> BÀI VIẾT NGẪU NHIÊN <span class="text-gray-400 font-normal">]</span>
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <!-- Article 1 -->
+                        <div class="flex gap-4 group cursor-pointer border-b border-gray-100 pb-4">
+                            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=150&q=80" class="w-24 h-16 object-cover rounded" alt="News">
+                            <div>
+                                <h4 class="text-sm font-semibold text-gray-800 group-hover:text-accent uppercase line-clamp-2 mb-1 transition-colors leading-snug">15 MẪU THIẾT KẾ BIỆT THỰ 3 TẦNG HIỆN ĐẠI, SANG TRỌNG</h4>
+                                <span class="text-xs text-gray-500 font-bold">NHÀ ĐẸP</span>
+                            </div>
+                        </div>
+                        <!-- Article 2 -->
+                        <div class="flex gap-4 group cursor-pointer border-b border-gray-100 pb-4">
+                            <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=150&q=80" class="w-24 h-16 object-cover rounded" alt="News">
+                            <div>
+                                <h4 class="text-sm font-semibold text-gray-800 group-hover:text-accent uppercase line-clamp-2 mb-1 transition-colors leading-snug">NHỮNG ĐIỀU KIÊNG KỴ KHI ĐANG XÂY NHÀ BIỆT THỰ MÀ BẠN CÓ THỂ CHƯA BIẾT</h4>
+                                <span class="text-xs text-gray-500 font-bold">PHONG THỦY</span>
+                            </div>
+                        </div>
+                        <!-- Article 3 -->
+                        <div class="flex gap-4 group cursor-pointer border-b border-gray-100 pb-4">
+                            <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=150&q=80" class="w-24 h-16 object-cover rounded" alt="News">
+                            <div>
+                                <h4 class="text-sm font-semibold text-gray-800 group-hover:text-accent uppercase line-clamp-2 mb-1 transition-colors leading-snug">NHÀ PHỐ TÂN CỔ ĐIỂN - MR. HỮU</h4>
+                                <span class="text-xs text-gray-500 font-bold">NHÀ PHỐ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 lg:py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <div class="flex items-center justify-center gap-4 mb-4">
+                    <div class="h-[2px] w-8 bg-accent"></div>
+                    <span class="text-accent font-semibold uppercase tracking-wider text-sm">Lĩnh Vực Hoạt Động</span>
+                    <div class="h-[2px] w-8 bg-accent"></div>
+                </div>
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-6">Dịch Vụ Của Chúng Tôi</h2>
+                <p class="text-gray-600 text-lg">Cung cấp giải pháp toàn diện từ khâu lên ý tưởng thiết kế đến khi hoàn thiện bàn giao công trình.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Service 1 -->
+                <div class="group bg-gray-50 rounded-2xl p-8 hover:bg-primary transition-colors duration-300 shadow-sm hover:shadow-2xl border border-gray-100">
+                    <div class="w-16 h-16 rounded-xl bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-colors mb-6">
+                        <i class="fas fa-pencil-ruler text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary group-hover:text-white mb-4 transition-colors">Thiết Kế Kiến Trúc</h3>
+                    <p class="text-gray-600 group-hover:text-gray-300 transition-colors">Sáng tạo không gian kiến trúc độc bản, tối ưu công năng và mang đậm dấu ấn cá nhân của gia chủ.</p>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="group bg-gray-50 rounded-2xl p-8 hover:bg-primary transition-colors duration-300 shadow-sm hover:shadow-2xl border border-gray-100">
+                    <div class="w-16 h-16 rounded-xl bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-colors mb-6">
+                        <i class="fas fa-couch text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary group-hover:text-white mb-4 transition-colors">Thiết Kế Nội Thất</h3>
+                    <p class="text-gray-600 group-hover:text-gray-300 transition-colors">Bố trí không gian nội thất hài hòa, tinh tế, sử dụng vật liệu cao cấp, bắt kịp xu hướng thời đại.</p>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="group bg-gray-50 rounded-2xl p-8 hover:bg-primary transition-colors duration-300 shadow-sm hover:shadow-2xl border border-gray-100">
+                    <div class="w-16 h-16 rounded-xl bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-colors mb-6">
+                        <i class="fas fa-hard-hat text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary group-hover:text-white mb-4 transition-colors">Thi Công Xây Dựng</h3>
+                    <p class="text-gray-600 group-hover:text-gray-300 transition-colors">Đội ngũ thợ lành nghề, quy trình kiểm soát chất lượng khắt khe, đảm bảo kỹ thuật và an toàn.</p>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="group bg-gray-50 rounded-2xl p-8 hover:bg-primary transition-colors duration-300 shadow-sm hover:shadow-2xl border border-gray-100">
+                    <div class="w-16 h-16 rounded-xl bg-accent/10 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-colors mb-6">
+                        <i class="fas fa-home text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary group-hover:text-white mb-4 transition-colors">Chìa Khóa Trao Tay</h3>
+                    <p class="text-gray-600 group-hover:text-gray-300 transition-colors">Dịch vụ trọn gói từ A-Z giúp khách hàng tiết kiệm thời gian, công sức và chi phí phát sinh.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 lg:py-32 bg-primary">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div class="max-w-2xl">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="h-[2px] w-8 bg-accent"></div>
+                        <span class="text-accent font-semibold uppercase tracking-wider text-sm">Dự Án Tiêu Biểu</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Các Công Trình Đã Thực Hiện</h2>
+                    <p class="text-gray-400">Khám phá những dự án nổi bật mà XCONS ENC đã kiến tạo, mang lại sự hài lòng tuyệt đối cho khách hàng.</p>
+                </div>
+                <a href="#contact" class="hidden md:inline-flex border-2 border-white text-white hover:bg-white hover:text-primary px-6 py-2 rounded-full font-medium transition-colors">
+                    Xem Tất Cả
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Project 1 -->
+                <div class="project-card relative rounded-xl overflow-hidden cursor-pointer h-80">
+                    <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=80" alt="Biệt Thự Hiện Đại" class="w-full h-full object-cover">
+                    <div class="project-overlay absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-accent text-sm font-semibold mb-1">Kiến Trúc & Nội Thất</span>
+                        <h3 class="text-white text-xl font-bold">Biệt Thự Hiện Đại KĐT Vinhomes</h3>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card relative rounded-xl overflow-hidden cursor-pointer h-80">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Nội Thất Căn Hộ" class="w-full h-full object-cover">
+                    <div class="project-overlay absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-accent text-sm font-semibold mb-1">Thiết Kế Nội Thất</span>
+                        <h3 class="text-white text-xl font-bold">Penthouse Sang Trọng TT TP</h3>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-card relative rounded-xl overflow-hidden cursor-pointer h-80">
+                    <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=80" alt="Nhà Phố Tân Cổ Điển" class="w-full h-full object-cover">
+                    <div class="project-overlay absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-accent text-sm font-semibold mb-1">Thi Công Trọn Gói</span>
+                        <h3 class="text-white text-xl font-bold">Nhà Phố Tân Cổ Điển</h3>
+                    </div>
+                </div>
+
+                 <!-- Project 4 -->
+                 <div class="project-card relative rounded-xl overflow-hidden cursor-pointer h-80 lg:col-span-2">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=80" alt="Khu Nghỉ Dưỡng" class="w-full h-full object-cover">
+                    <div class="project-overlay absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-accent text-sm font-semibold mb-1">Kiến Trúc Sinh Thái</span>
+                        <h3 class="text-white text-xl font-bold">Resort & Villa Ven Hồ</h3>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card relative rounded-xl overflow-hidden cursor-pointer h-80">
+                    <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80" alt="Căn Hộ Studio" class="w-full h-full object-cover">
+                    <div class="project-overlay absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-transparent opacity-0 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-accent text-sm font-semibold mb-1">Cải Tạo Không Gian</span>
+                        <h3 class="text-white text-xl font-bold">Căn Hộ Studio Hiện Đại</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-10 text-center md:hidden">
+                <a href="#contact" class="inline-flex border-2 border-white text-white hover:bg-white hover:text-primary px-8 py-3 rounded-full font-medium transition-colors">
+                    Xem Tất Cả Dự Án
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 lg:py-32 bg-gray-50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-2">
+                    <!-- Contact Info -->
+                    <div class="bg-primary text-white p-10 md:p-16">
+                        <h2 class="text-3xl font-bold mb-4">Liên Hệ Với XCONS</h2>
+                        <p class="text-gray-400 mb-10">Để lại thông tin để nhận tư vấn miễn phí từ các kiến trúc sư và chuyên gia của chúng tôi.</p>
+                        
+                        <div class="space-y-8">
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <i class="fas fa-map-marker-alt text-accent text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-semibold mb-1">Trụ sở chính</h4>
+                                    <p class="text-gray-400">Tham khảo địa chỉ chi tiết tại website chính thức xconsenc.com.vn</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <i class="fas fa-phone-alt text-accent text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-semibold mb-1">Hotline</h4>
+                                    <p class="text-gray-400">+84 123 456 789 <br>(Hỗ trợ 24/7)</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <i class="fas fa-envelope text-accent text-xl"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-semibold mb-1">Email</h4>
+                                    <p class="text-gray-400">contact@xconsenc.com.vn</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Social -->
+                        <div class="mt-12 flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-accent hover:text-white transition-colors">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-accent hover:text-white transition-colors">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-accent hover:text-white transition-colors">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Form -->
+                    <div class="p-10 md:p-16">
+                        <h3 class="text-2xl font-bold text-primary mb-6">Gửi Yêu Cầu Tư Vấn</h3>
+                        <form id="contactForm" onsubmit="event.preventDefault(); showSuccessMessage();" class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Họ và tên *</label>
+                                    <input type="text" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-accent focus:border-accent outline-none transition-colors" placeholder="Nhập họ tên của bạn">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Số điện thoại *</label>
+                                    <input type="tel" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-accent focus:border-accent outline-none transition-colors" placeholder="Nhập số điện thoại">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Dịch vụ quan tâm</label>
+                                <select class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-accent focus:border-accent outline-none transition-colors bg-white">
+                                    <option value="">Chọn dịch vụ</option>
+                                    <option value="kientruc">Thiết kế kiến trúc</option>
+                                    <option value="noithat">Thiết kế nội thất</option>
+                                    <option value="thicong">Thi công xây dựng trọn gói</option>
+                                    <option value="khac">Yêu cầu khác</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nội dung chi tiết</label>
+                                <textarea rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-accent focus:border-accent outline-none transition-colors" placeholder="Mô tả qua về nhu cầu, diện tích, hoặc ý tưởng của bạn..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-accent hover:bg-secondary text-white font-bold py-4 rounded-lg transition-colors shadow-lg shadow-accent/30 flex items-center justify-center gap-2">
+                                <i class="fas fa-paper-plane"></i> Gửi Yêu Cầu
+                            </button>
+                            
+                            <div id="success-msg" class="hidden mt-4 p-4 bg-green-50 text-green-700 rounded-lg border border-green-200">
+                                <i class="fas fa-check-circle mr-2"></i> Cảm ơn bạn! Yêu cầu đã được gửi. Chúng tôi sẽ liên hệ lại sớm nhất.
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12 border-t border-gray-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-1">
+                    <span class="text-2xl font-bold tracking-tighter text-white block mb-4">XCONS<span class="text-accent">ENC</span></span>
+                    <p class="text-sm text-gray-400 mb-6">Đơn vị thiết kế kiến trúc, nội thất và thi công xây dựng uy tín, chuyên nghiệp.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4 uppercase text-sm tracking-wider">Liên Kết</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#about" class="hover:text-accent transition-colors">Về chúng tôi</a></li>
+                        <li><a href="#services" class="hover:text-accent transition-colors">Dịch vụ</a></li>
+                        <li><a href="#projects" class="hover:text-accent transition-colors">Dự án</a></li>
+                        <li><a href="#contact" class="hover:text-accent transition-colors">Liên hệ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4 uppercase text-sm tracking-wider">Dịch Vụ</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-accent transition-colors">Thiết kế Kiến trúc</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Thiết kế Nội thất</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Thi công trọn gói</a></li>
+                        <li><a href="#" class="hover:text-accent transition-colors">Sản xuất đồ gỗ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4 uppercase text-sm tracking-wider">Chứng nhận</h4>
+                    <p class="text-sm text-gray-400 mb-4">Tự hào là đối tác tin cậy của hàng ngàn khách hàng trên toàn quốc.</p>
+                    <a href="https://xconsenc.com.vn/" target="_blank" class="text-accent hover:text-white transition-colors text-sm underline">Truy cập Website Chính Thức</a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <p>&copy; 2026 XCONS ENC. All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">Điều khoản</a>
+                    <a href="#" class="hover:text-white transition-colors">Bảo mật</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Simple Form Submission Feedback
+        function showSuccessMessage() {
+            const btn = document.querySelector('button[type="submit"]');
+            const msg = document.getElementById('success-msg');
+            
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang gửi...';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.style.display = 'none';
+                msg.classList.remove('hidden');
+                document.getElementById('contactForm').reset();
+            }, 1500);
+        }
+    </script>
+
+    <!-- Floating Contact Buttons -->
+    <div class="fixed bottom-8 right-6 z-50 flex flex-col gap-3">
+        <a href="tel:+" class="w-12 h-12 bg-[#2d3436] text-[#D4AF37] rounded-full flex items-center justify-center text-xl shadow-[0_4px_10px_rgba(0,0,0,0.3)] hover:scale-110 hover:bg-[#D4AF37] hover:text-white transition-all">
+            <i class="fas fa-phone-alt"></i>
+        </a>
+        <a href="#" class="w-12 h-12 bg-[#2d3436] text-[#D4AF37] rounded-full flex items-center justify-center text-xl shadow-[0_4px_10px_rgba(0,0,0,0.3)] hover:scale-110 hover:bg-[#D4AF37] hover:text-white transition-all">
+            <i class="fab fa-facebook-messenger"></i>
+        </a>
+        <a href="#" class="w-12 h-12 bg-[#2d3436] text-[#D4AF37] rounded-full flex items-center justify-center text-[11px] font-bold shadow-[0_4px_10px_rgba(0,0,0,0.3)] hover:scale-110 hover:bg-[#D4AF37] hover:text-white transition-all">
+            Zalo
+        </a>
+        <a href="#contact" class="w-12 h-12 bg-[#2d3436] text-[#D4AF37] rounded-full flex items-center justify-center text-xl shadow-[0_4px_10px_rgba(0,0,0,0.3)] hover:scale-110 hover:bg-[#D4AF37] hover:text-white transition-all">
+            <i class="fas fa-comments"></i>
+        </a>
+    </div>
+</body>
+</html>
